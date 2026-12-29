@@ -45,7 +45,7 @@ CAD DXF 审计与局部修订 Skill——改对一处，确认其余特征零改
 ## 安装
 
 ```bash
-npx skills add chengege/cad-dxf-audit-skill
+npx skills add chen-jade-core/cad-dxf-audit-skill
 ```
 
 Skill 入口见 [SKILL.md](SKILL.md)，仅暴露上述 3 条能力链。

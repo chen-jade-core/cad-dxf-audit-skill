@@ -1,6 +1,6 @@
 # BASELINE.md — 3 条能力链基线测试记录
 
-**日期**：2026-12-25 · **仓库**：`chengege/cad-dxf-audit-skill` @ `main` · **环境**：Python 3.13.14 + ezdxf 1.4.5（项目内 `.venv`，已 gitignore）
+**日期**：2026-12-25 · **仓库**：`chen-jade-core/cad-dxf-audit-skill` @ `main` · **环境**：Python 3.13.14 + ezdxf 1.4.5（项目内 `.venv`，已 gitignore）
 
 ## 测试命令
 

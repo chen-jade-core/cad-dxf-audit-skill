@@ -33,7 +33,7 @@
 - `.cad-checkpoints` 回滚验证：快照恢复后 SHA-256 与输入文件完全一致；
 - 输入/输出 DXF 与审计报告为合成数据，已保留原 LICENSE / 来源说明。
 
-完整记录与可复现脚本：https://github.com/chengege/cad-dxf-audit-skill/tree/main/examples/demo-delivery
+完整记录与可复现脚本：https://github.com/chen-jade-core/cad-dxf-audit-skill/tree/main/examples/demo-delivery
 
 有类似“改一处、怕动错别处”或“外发前审计”的 DXF 图纸，可以私信聊。
 ```

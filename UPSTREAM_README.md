@@ -159,8 +159,8 @@ Compile `.doc` / `.docx` / `.pdf` / `.md` specifications (including OMML math & 
 
 ```bash
 # Install the CAD DXF audit & surgical revision skill into Claude Code / Cursor / Codex / Antigravity
-npx skills add chengege/cad-dxf-audit-skill
-uvx --from git+https://github.com/chengege/cad-dxf-audit-skill cad-skill mcp-http --port 8765
+npx skills add chen-jade-core/cad-dxf-audit-skill
+uvx --from git+https://github.com/chen-jade-core/cad-dxf-audit-skill cad-skill mcp-http --port 8765
 
 # Generate 22-sheet 4×25m bridge album + Word thesis, or standalone 3×30m 3-column bridge suite
 cad-skill bridge-suite --out output/wenchang_22_suite --with-thesis --json
