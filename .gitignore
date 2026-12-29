@@ -29,6 +29,7 @@ output/
 !examples/demo-delivery/*.png
 !examples/defect-sample/*.dxf
 !examples/defect-sample/*.png
+!examples/marketing/*.png
 *.step
 *.stp
 *.stl
