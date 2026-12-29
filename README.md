@@ -34,7 +34,13 @@ CAD DXF 审计与局部修订 Skill——改对一处，确认其余特征零改
 
 输入、输出、审计报告与复现脚本均在 [examples/demo-delivery](examples/demo-delivery/README.md)。
 
-有「改一处、怕动错别处」或「外发前审计」的 DXF 图纸，可以私信聊。
+### 反例：外发前隐蔽缺陷拦截
+
+![缺陷高亮对比](examples/defect-sample/defect-highlight.png)
+
+同一张合成安装板注入 3 类缺陷（重复线 200 mm、假尺寸「显示 130 / 几何 120 mm」、CAM 微间隙 0.4 mm）：审计前 `D / 48.5 分`，三类全部检出；确定性清洗移除重线并吸附微间隙后升至 `B / 78.0 分`，仅剩涉及设计意图的假尺寸留给人工确认。详见 [examples/defect-sample](examples/defect-sample/README.md)。
+
+有「改一处、怕动错别处」或「外发前审计」的 DXF 图纸，可以通过 GitHub Issue / Discussions 或私信联系；请先说明图纸类型、单位与脱敏情况，确认授权边界后再约定响应时间。
 
 ## 安装
 

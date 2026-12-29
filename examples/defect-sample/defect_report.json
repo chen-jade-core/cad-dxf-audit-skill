@@ -1,0 +1,150 @@
+{
+  "brand": "图核 / DraftGuard (cad-dxf-audit-skill)",
+  "slogan": "改一处，核全图",
+  "case": "反例：外发前带隐蔽缺陷的合成安装板 DXF",
+  "injected_defects": [
+    {
+      "type": "重复线",
+      "code": "DUPLICATE_OVERLAPPING_ENTITY",
+      "handles": [
+        "8F",
+        "90"
+      ]
+    },
+    {
+      "type": "假尺寸（显示 130 / 几何 120 mm）",
+      "code": "TAMPERED_DIMENSION_TEXT",
+      "handle": "96"
+    },
+    {
+      "type": "CAM 微间隙 0.4 mm",
+      "code": "OPEN_CONTOUR_GAP",
+      "handle": "91"
+    }
+  ],
+  "files": {
+    "defective": "examples/defect-sample/defective_plate.dxf",
+    "cleaned": "examples/defect-sample/cleaned_plate.dxf"
+  },
+  "before_audit": {
+    "status": "critical",
+    "grade": "D",
+    "health_score": 48.5,
+    "entity_count": 9,
+    "summary": {
+      "errors": 2,
+      "warnings": 1,
+      "infos": 0,
+      "total_issues": 3,
+      "tampering_count": 1,
+      "topology_gap_count": 1,
+      "degenerate_count": 0,
+      "duplicate_count": 1,
+      "collision_count": 0
+    },
+    "issue_codes": {
+      "TAMPERED_DIMENSION_TEXT": 1,
+      "DUPLICATE_OVERLAPPING_ENTITY": 1,
+      "OPEN_CONTOUR_GAP": 1
+    },
+    "issues": [
+      {
+        "issue_id": "LEG-001",
+        "code": "TAMPERED_DIMENSION_TEXT",
+        "severity": "error",
+        "category": "tampering",
+        "message_zh": "篡改尺寸告警：标注 #96 显示文字为「130」（标称 130），但几何实测值为 120.000（偏差 10.000）",
+        "handles": [
+          "96"
+        ],
+        "location_box": [
+          36.00322,
+          7.725,
+          163.99678,
+          28.9
+        ],
+        "suggestion_zh": "请核对是否人为手动改写了尺寸文字而未同步修改几何图形（假尺寸高危隐患）！",
+        "measured_value": 120.0,
+        "displayed_value": 130.0
+      },
+      {
+        "issue_id": "LEG-002",
+        "code": "DUPLICATE_OVERLAPPING_ENTITY",
+        "severity": "warning",
+        "category": "duplication",
+        "message_zh": "重叠重线 #90 与 #8F 完全重合（图层 OUTLINE，长度 200.000）",
+        "handles": [
+          "8F",
+          "90"
+        ],
+        "location_box": [
+          -3.0,
+          -3.0,
+          203.0,
+          3.0
+        ],
+        "suggestion_zh": "重线会导致激光切割二次烧蚀或审图计数异常，建议去重清洗。",
+        "measured_value": null,
+        "displayed_value": null
+      },
+      {
+        "issue_id": "LEG-003",
+        "code": "OPEN_CONTOUR_GAP",
+        "severity": "error",
+        "category": "topology",
+        "message_zh": "轮廓多段线 #91 首尾未闭合，存在 0.400 mm 微小断口",
+        "handles": [
+          "91"
+        ],
+        "location_box": [
+          77.0,
+          31.6,
+          83.0,
+          38.0
+        ],
+        "suggestion_zh": "请确认此处是否为填充或下料所需的闭合边界。确认漏接后再修补微缝。",
+        "measured_value": 0.4,
+        "displayed_value": null
+      }
+    ]
+  },
+  "deterministic_cleanup": {
+    "removed_duplicate_handles": [
+      "90"
+    ],
+    "snapped_gap_handles": [
+      "91"
+    ],
+    "removed_degenerate_handles": []
+  },
+  "after_audit": {
+    "status": "critical",
+    "grade": "B",
+    "health_score": 78.0,
+    "issue_codes": {
+      "TAMPERED_DIMENSION_TEXT": 1
+    },
+    "issues": [
+      {
+        "issue_id": "LEG-001",
+        "code": "TAMPERED_DIMENSION_TEXT",
+        "severity": "error",
+        "category": "tampering",
+        "message_zh": "篡改尺寸告警：标注 #96 显示文字为「130」（标称 130），但几何实测值为 120.000（偏差 10.000）",
+        "handles": [
+          "96"
+        ],
+        "location_box": [
+          36.00322,
+          7.725,
+          163.99678,
+          28.9
+        ],
+        "suggestion_zh": "请核对是否人为手动改写了尺寸文字而未同步修改几何图形（假尺寸高危隐患）！",
+        "measured_value": 120.0,
+        "displayed_value": 130.0
+      }
+    ]
+  },
+  "interpretation": "重复线与微间隙由 clean_legacy_dxf 确定性修复；篡改尺寸涉及设计意图，不自动改写，需人工确认。"
+}
